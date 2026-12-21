@@ -1,0 +1,18 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Reports</h1>
+<section><h2>Daily sales</h2>
+{% for s in sales %}<p>{{ s.day_sold }} · EGP {{ s.amount }}</p>{% endfor %}
+</section>
+<section><h2>Top customers</h2>
+{% for c in customers %}<p>{{ c.full_name }} · EGP {{ c.spent }}</p>{% endfor %}
+</section>
+<section><h2>Best sellers</h2>
+{% for b in best %}<p>{{ b.name }} · {{ b.sold }} sold</p>{% endfor %}
+</section>
+<section><h2>Pending supplier orders</h2>
+{% for r in pending %}<p>{{ r.supplier }} · {{ r.name }} × {{ r.qty }}</p>{% else %}None{% endfor %}
+</section>
+<section><h2>Promo usage</h2>
+{% for p in promos %}<p>{{ p.code }} · {{ p.uses_count }} uses</p>{% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Al Ahly Fan Store</title>
+<link rel="stylesheet" href="/static/style.css">
+<header>
+  <img src="/static/alahly.png" width="50" alt="Al Ahly Logo">
+<strong>AL AHLY FAN STORE</strong>
+  <a href="/">Shop</a>
+  {% if session.role == 'admin' %}
+    <a href="/admin">Admin</a><a href="/reports">Reports</a>
+  {% elif session.role == 'customer' %}
+    <a href="/cart">Cart</a><a href="/orders">Orders</a><a href="/account">Account</a>
+  {% endif %}
+  {% if session.id %}
+    <form action="/logout" method="post"><button>Log out</button></form>
+  {% else %}
+    <a href="/login">Login</a><a href="/register">Register</a>
+  {% endif %}
+</header>
+<main>
+  {% for message in get_flashed_messages() %}<p class="low">{{ message }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</html>

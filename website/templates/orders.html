@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block content %}
+<h1>My orders</h1>
+{% for o in orders %}
+<section>
+  <h2>Order #{{ o.id }} · EGP {{ '%.2f'|format(o.total) }}</h2>
+  {{ o.ordered_at }} · Paid · Promo {{ o.code or 'none' }}
+</section>
+{% else %}<p>No orders yet.</p>{% endfor %}
+{% endblock %}

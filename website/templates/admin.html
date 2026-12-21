@@ -1,0 +1,58 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Store admin</h1>
+<section>
+<h2>New product</h2>
+<form method="post">
+  <input name="name" placeholder="Name" required>
+  <input type="number" name="price" min=".01" step=".01" placeholder="Price" required>
+  <input type="number" name="stock" min="0" placeholder="Stock" required>
+  <select name="supplier">
+    {% for s in suppliers %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}
+  </select>
+  <button name="action" value="add">Add</button>
+</form>
+</section>
+<section>
+<h2>Products · Name, price (EGP) and stock</h2>
+{% for p in products %}
+<form method="post">
+  #{{ p.id }} <input type="hidden" name="id" value="{{ p.id }}">
+  <input name="name" value="{{ p.name }}" required>
+  <input name="price" type="number" min=".01" step=".01" value="{{ p.price }}" required>
+  <input name="stock" type="number" min="0" value="{{ p.stock }}" required>
+  <button name="action" value="edit">Save</button>
+  {% if p.stock <= 5 %}<span class="low">Low stock</span>{% endif %}
+</form>
+{% endfor %}
+</section>
+<section>
+<h2>Order from assigned supplier</h2>
+<form method="post">
+  <select name="id">{% for p in products %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select>
+  <input type="number" name="qty" min="1" placeholder="Qty" required>
+  <button name="action" value="buy">Order</button>
+</form>
+{% for r in pending %}
+<form method="post">
+  <input type="hidden" name="id" value="{{ r.id }}">
+  {{ r.supplier }} · {{ r.name }} × {{ r.qty }}
+  <button name="action" value="receive">Confirm received</button>
+</form>
+{% endfor %}
+</section>
+<section>
+<h2>Promo codes</h2>
+<form method="post">
+  <input name="code" placeholder="Code" required>
+  <input type="number" name="rate" min="1" max="100" placeholder="%" required>
+  <button name="action" value="promo">Create</button>
+</form>
+{% for p in promos %}
+<form method="post">
+  <input type="hidden" name="code" value="{{ p.code }}">
+  {{ p.code }} · {{ p.percent_off }}%
+  <button name="action" value="toggle">{{ 'Disable' if p.active else 'Enable' }}</button>
+</form>
+{% endfor %}
+</section>
+{% endblock %}

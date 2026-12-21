@@ -1,0 +1,22 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Cart</h1>
+{% for i in items %}
+<section>
+  <h2>{{ i.name }} · EGP {{ i.price * i.qty }}</h2>
+  <form method="post" action="/cart/{{ i.id }}">
+    <input type="number" name="qty" min="0" max="{{ i.stock }}" value="{{ i.qty }}" required>
+    <button>Update</button> Set quantity to zero to remove.
+  </form>
+</section>
+{% else %}<p>Your cart is empty.</p>{% endfor %}
+{% if items %}
+<section>
+  <h2>Checkout · Subtotal EGP {{ subtotal }}</h2>
+  <form action="/checkout" method="post">
+    <label>Address<input name="address" value="{{ user.address or '' }}" required></label>
+    <label>Promo code (optional)<input name="code"></label>
+    <button>Confirm Payment</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

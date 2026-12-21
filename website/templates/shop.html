@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Shop</h1>
+<form><input name="q" placeholder="Product name" value="{{ q }}"><button>Search</button></form>
+{% for p in products %}
+<section>
+  <h2>{{ p.name }} · EGP {{ p.price }}</h2>
+  {{ p.stock ~ ' available' if p.stock else 'Out of stock' }}
+  {% if p.stock and session.role == 'customer' %}
+    <form method="post" action="/cart/{{ p.id }}">
+      <input type="number" min="1" max="{{ p.stock }}" name="qty" value="1" required>
+      <button>Add or set quantity</button>
+    </form>
+  {% endif %}
+</section>
+{% else %}<p>No products found.</p>{% endfor %}
+{% endblock %}

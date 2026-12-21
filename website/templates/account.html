@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block content %}
+<h1>My account</h1>
+<form class="formbox" method="post">
+<label>Name<input name="name" value="{{ user.full_name }}" required>
+</label>
+<label>Email<input value="{{ user.email }}" disabled>
+</label>
+<label>Address<input name="address" value="{{ user.address or '' }}">
+</label>
+<button>Save</button>
+</form>
+{% endblock %}
